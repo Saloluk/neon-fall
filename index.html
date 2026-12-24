@@ -7,24 +7,26 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Neon Fall">
-  <meta name="theme-color" content="#06080f">
+  <meta name="theme-color" content="#15120e">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" href="icon.png">
-  <title>NEON FALL</title>
+  <title>PUT MAČA</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #06080f; overflow: hidden; overscroll-behavior: none;
+    html, body { margin: 0; height: 100%; background: #15120e; overflow: hidden; overscroll-behavior: none;
       -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none;
-      font-family: -apple-system, "Segoe UI", Arial, sans-serif; color: #ebf2ff; }
+      font-family: -apple-system, "Segoe UI", Arial, sans-serif; color: #efe8d6; }
     #game { position: fixed; top: 0; bottom: 0; left: env(safe-area-inset-left); right: env(safe-area-inset-right); }
     canvas { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
     #cover, #turn { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; text-align: center; background: #06080f; padding: 24px; }
-    h1 { margin: 0; font-size: clamp(34px, 9vw, 72px); letter-spacing: .04em; color: #38c7ff; }
-    h2 { margin: 4px 0 32px; font-size: clamp(14px, 3vw, 22px); color: #a85cff; }
-    #bar { width: min(420px, 70vw); height: 8px; background: #18203a; }
-    #fill { width: 0; height: 100%; background: #38c7ff; transition: width .2s; }
-    #note { margin-top: 18px; color: #9eb0d4; font-size: 16px; max-width: 460px; line-height: 1.45; }
+      justify-content: center; text-align: center; background: #15120e; padding: 24px; }
+    h1 span { color: #c8402e; }
+    #fill { background: #c8402e !important; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 9vw, 72px); letter-spacing: .04em; color: #efe8d6; }
+    h2 { margin: 4px 0 32px; font-size: clamp(14px, 3vw, 22px); color: #9c9282; }
+    #bar { width: min(420px, 70vw); height: 8px; background: #2c261f; }
+    #fill { width: 0; height: 100%; background: #efe8d6; transition: width .2s; }
+    #note { margin-top: 18px; color: #b8ad98; font-size: 16px; max-width: 460px; line-height: 1.45; }
     #turn { display: none; font-size: 20px; }
     @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
   </style>
@@ -32,8 +34,8 @@
 <body>
   <div id="game"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
   <div id="cover">
-    <h1>NEON FALL</h1>
-    <h2>THE LAST HUMAN</h2>
+    <h1><span>侍</span> PUT MAČA</h1>
+    <h2>radni naziv · uvodni dio</h2>
     <div id="bar"><div id="fill"></div></div>
     <div id="note">Učitavanje…</div>
   </div>
@@ -44,13 +46,13 @@
     const phone = matchMedia("(pointer: coarse)").matches;
     const fail = text => { note.textContent = "Igra se nije uspjela pokrenuti. " + text; };
     const config = {
-      dataUrl: "Build/90a05ea22fa793f6aaac0b750524fbad.data.unityweb",
-      frameworkUrl: "Build/6223f76abd55e3cf76e749585e69cf58.framework.js.unityweb",
-      codeUrl: "Build/e12114bf7d138c7d358127ec3c102ff9.wasm.unityweb",
+      dataUrl: null, dataParts: ["Build/b233c58dfc51b9cb0f65224765ead959.data.unityweb.0", "Build/b233c58dfc51b9cb0f65224765ead959.data.unityweb.1"],
+      frameworkUrl: "Build/f7ec892f8082a6c727024f88491e0593.framework.js.unityweb",
+      codeUrl: "Build/805ba8a74830c767272ba3f8e664a08d.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "NEON FALL",
       productName: "NEON FALL - The Last Human",
-      productVersion: "0.1.0",
+      productVersion: "0.2.0",
       // Puna rezolucija iPhonea (3x) previše grije uređaj, a razlika se ne vidi.
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, phone ? 1.75 : 1.5),
       showBanner: (text, type) => { if (type === "error") fail(text); else console.warn(text); }
@@ -58,15 +60,21 @@
     canvas.addEventListener("contextmenu", e => e.preventDefault());
     document.addEventListener("gesturestart", e => e.preventDefault());
     const loader = document.createElement("script");
-    loader.src = "Build/b73131be36d4e44766e2b3509bf7df71.loader.js";
+    loader.src = "Build/63441b2f97147693669507911198f072.loader.js";
     loader.onerror = () => fail("Provjeri internetsku vezu i osvježi stranicu.");
-    loader.onload = () => createUnityInstance(canvas, config, p => {
+    // Velika datoteka podataka dolazi u dijelovima; spajaju se prije pokretanja.
+    const joinParts = async () => {
+      if (!config.dataParts) return;
+      const blobs = await Promise.all(config.dataParts.map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.blob(); })));
+      config.dataUrl = URL.createObjectURL(new Blob(blobs));
+    };
+    loader.onload = () => joinParts().then(() => createUnityInstance(canvas, config, p => {
       document.getElementById("fill").style.width = Math.round(p * 100) + "%";
     }).then(game => {
       window.game = game;
       document.getElementById("cover").remove();
       canvas.focus();
-    }).catch(fail);
+    })).catch(fail);
     document.body.appendChild(loader);
   </script>
 </body>
