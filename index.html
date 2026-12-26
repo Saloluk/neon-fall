@@ -46,9 +46,9 @@
     const phone = matchMedia("(pointer: coarse)").matches;
     const fail = text => { note.textContent = "Igra se nije uspjela pokrenuti. " + text; };
     const config = {
-      dataUrl: null, dataParts: ["Build/84133926fc93708152f362b63f9b98a4.data.unityweb.0", "Build/84133926fc93708152f362b63f9b98a4.data.unityweb.1", "Build/84133926fc93708152f362b63f9b98a4.data.unityweb.2"],
+      dataUrl: null, dataParts: ["Build/549fb4e0c8b375789599fa2ab866f961.data.unityweb.0", "Build/549fb4e0c8b375789599fa2ab866f961.data.unityweb.1", "Build/549fb4e0c8b375789599fa2ab866f961.data.unityweb.2"],
       frameworkUrl: "Build/4af6f572adb96858ca78a36f15f5b323.framework.js.unityweb",
-      codeUrl: "Build/0a03cbe8add7410ececb11525d90a900.wasm.unityweb",
+      codeUrl: "Build/b953064bcc16c3864cc8c8b3ec670cd9.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "NEON FALL",
       productName: "NEON FALL - The Last Human",
@@ -60,7 +60,7 @@
     canvas.addEventListener("contextmenu", e => e.preventDefault());
     document.addEventListener("gesturestart", e => e.preventDefault());
     const loader = document.createElement("script");
-    loader.src = "Build/7b00810d0596c10ecc82ba4114c92d1b.loader.js";
+    loader.src = "Build/ce6a1e4b9d4311060210ccf8a42981d5.loader.js";
     loader.onerror = () => fail("Provjeri internetsku vezu i osvježi stranicu.");
     // Velika datoteka podataka dolazi u dijelovima; spajaju se prije pokretanja.
     const joinParts = async () => {
