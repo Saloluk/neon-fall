@@ -1,0 +1,10 @@
+{
+  "name": "PUT MAČA – vizualni standard",
+  "short_name": "Standard",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#06080f",
+  "theme_color": "#06080f",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
